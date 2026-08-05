@@ -125,18 +125,20 @@
 import EmployeeCard from ".//EmployeeCard";
 // Simulasi data dari Backend (Dummy Data)
 const employees = [
-{ id: 1, name: "khadijah", role: "Frontend Developer", isActive: true },
-{ id: 2, name: "Siti Aminah", role: "UI/UX Designer", isActive: true },
-{ id: 3, name: "Abdullah", role: "Backend Developer", isActive: false },
-{ id: 4, name: "Abdul Muthalib", role: "UI/UX Designer", isActive: true },
-{ id: 5, name: "Abu thalib", role: "Backend Developer", isActive: false },
+{ id: 1, name: "khadijah", role: "Frontend Developer", isActive: true, department: "Finance" },
+{ id: 2, name: "Siti Aminah", role: "UI/UX Designer", isActive: true, department: "Operator" },
+{ id: 3, name: "Abdullah", role: "Backend Developer", isActive: false, department: "IT" },
+{ id: 4, name: "Abdul Muthalib", role: "ABC", isActive: true, department: "HR" },
+{ id: 5, name: "Abu thalib", role: "DEV", isActive: false, department: "Marketing" },
 ];
+
+
 export default function App() {
 return (
-<div className="min-h-screen bg-gray-50 p-8">
-<h1 className="text-3xl font-bold text-gray-900 mb-6">Daftar Pegawai PKL</h1>
-{/* Grid Layout dengan Tailwind */}
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<div className="min-h-screen bg-blue-50 p-8">
+<h1 className="text-3xl font-bold text-gray-900 mb-6">Daftar Karyawan</h1>
+{/* Grid Layout dengan Tailwind (bagus kayak gini :D*/}
+<div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
 {/* Mapping Data Array ke Komponen */}
 {employees.map((employee) => (
 
@@ -145,6 +147,7 @@ key={employee.id} // "key" wajib ada saat melakukan map di React
 name={employee.name}
 role={employee.role}
 isActive={employee.isActive}
+department={employee.department}
 />
 ))}
 </div>
