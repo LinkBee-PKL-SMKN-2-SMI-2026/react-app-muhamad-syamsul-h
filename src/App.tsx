@@ -124,20 +124,10 @@
 // src/App.tsx
 import { useState, useEffect } from "react";
 import axios from "axios";
+import VehicleForm, { type Vehicle } from "./vehiclesForm";
 // Simulasi data dari Backend (Dummy Data)
-interface Category {
-    id: string;
-    name: string;
-}
 
-interface Vehicle {
-    id: string;
-    name: string;
-    brand: string | null;
-    plateNumber: string;
-    transmission: string;
-    category: Category;
-}
+
 
 export default function App() {
     const[Vehicle, setVehicles] = useState<Vehicle[]>([]);
@@ -162,6 +152,10 @@ export default function App() {
         fetchVehicles();
     }, []); // takut :(
 
+    const handleAddvehicle = (newVehicle: Vehicle) => {
+        setVehicles((prev) => [newVehicle, ...prev]);
+    }
+
     if (isLoading) {
         return <div className="p-8 text-center text-blue-500 font-bold">Memuat Data Kendaraan...</div>;
     }
@@ -172,8 +166,10 @@ export default function App() {
 
     return(
         <div className="min-h-screen bg-gray-50 p-8">
+            <h1 className="text-3xl font-bold text-gray-900 mb-6">Tambah Kendaraan!</h1>
+                <VehicleForm AddVehicle={handleAddvehicle}/>
             <h1 className="text-3xl font-bold text-gray-900 mb-6">Katalog Kendaraan Sewaan</h1>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
                 {Vehicle.map((Vehicle) => (
                     <div key={Vehicle.id} className="bg-white p-4 rounded-lg shadow-md border-t-4 border-blue-500">
                         <h2 className="text-xl font-bold">{Vehicle.brand}{Vehicle.name}</h2>
