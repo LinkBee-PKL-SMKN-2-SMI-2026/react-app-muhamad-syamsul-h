@@ -1,4 +1,5 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
+import type { Employee } from "./tipes";
 
 interface EForminput {
     name: string;
@@ -6,7 +7,11 @@ interface EForminput {
     department: string;
 }
 
-export default function EmployeeForm() {
+interface EmployeePropsForm {
+    AddEmployee: (newEmployee: Employee) => void;
+}
+
+export default function EmployeeForm({ AddEmployee }: EmployeePropsForm) {
     const {
         register,
         handleSubmit,
@@ -15,18 +20,27 @@ export default function EmployeeForm() {
     } = useForm<EForminput>();
 
     const onSub: SubmitHandler<EForminput> = (data) => {
-        console.log("New Employee Data (biar beda, jadinya pake b inggris, hehe) :", data);
-        alert(`Employee ${data.name} Got Added! Check the Console.`);
+        const newEmployee: Employee = {
+            id: Date.now(),
+            name: data.name,
+            role: data.role,
+            department: data.department,
+            isActive: true,
+        };
+
+        AddEmployee(newEmployee);
+        console.log("Data Pegawai Baru:", data);
+        alert(`Pegawai ${data.name} berhasil ditambahkan! Cek Console.`);
         reset();
     };
 
     return (
         <form onSubmit={handleSubmit(onSub)}className="p-6 border rounded-xl shadow-md bg-white max-w-md mt-6">
-            <h2 className="text-xl font-bold mb-4">Tambah Pegawai baru</h2>
+            <h2 className="text-xl font-bold mb-4">Add New Employee!</h2>
 
             {/* inputName */}
             <div className="mb-4">
-                <label className="block text-sm font-medium mb-1">Nama Lengkap</label>
+                <label className="block text-sm font-medium mb-1">Full name!</label>
                 <input {...register("name", {required:"What !? you dont have name !?"})}
                 className={`w-full border p-2 rounded ${errors.name ? 'border-red-500':'border-gray-300'}`}
                 placeholder="Example : Muhamad Syamsul Halim"/>
@@ -45,7 +59,7 @@ export default function EmployeeForm() {
             {/* inputDepartment */}
             <div className="mb-6">
                 <label className="block text-sm font-medium mb-1">Department</label>
-                <select {...register("department")}
+                <select {...register("department", {required: "choose the department!"})}
                 className="w-full border rounded border-gray-300 p-2 rounded">
                     <option value="IT">IT</option>
                     <option value="HR">HR</option>
@@ -53,6 +67,7 @@ export default function EmployeeForm() {
                     <option value="Marketing">Marketing</option>
                     <option value="Operations">Operations</option>
                 </select>
+                {errors.department && <p className="text-red-500 text-xs mt-1">{errors.department.message}</p>}
             </div>
 
             <button type="submit" className="w-full bg-blue-600 text-white font-bold py-2 rounded hover:bg-blue-700">

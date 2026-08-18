@@ -122,12 +122,14 @@
 // export default App
 
 // src/App.tsx
+import { useState } from "react";
 import EmployeeCard from ".//EmployeeCard";
 import Counter from "./counter";
 import BI from "./bi";
 import EmployeeForm from "./EmployeeForm";
+import type { Employee } from "./tipes";
 // Simulasi data dari Backend (Dummy Data)
-const employees = [
+const initEmp: Employee[] = [
 { id: 1, name: "khadijah", role: "Frontend Developer", isActive: true, department: "Finance" },
 { id: 2, name: "Siti Aminah", role: "UI/UX Designer", isActive: true, department: "Operator" },
 { id: 3, name: "Abdullah", role: "Backend Developer", isActive: false, department: "IT" },
@@ -137,27 +139,37 @@ const employees = [
 
 
 export default function App() {
-return (
-<div className="min-h-screen bg-blue-50 p-8">
-    <Counter />
-    <BI />
-    <EmployeeForm />
-<h1 className="text-3xl font-bold text-gray-900 mb-6">Daftar Karyawan</h1>
-{/* Grid Layout dengan Tailwind (bagus kayak gini :D*/}
-<div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-3 gap-4">
-{/* Mapping Data Array ke Komponen */}
-{employees.map((employee) => (
+    const [emp, setEmp] = useState<Employee[]>(initEmp);
+    const handleTambahEmp = (newEmployee: Employee) => {
+        setEmp((prevEmployees) => [...prevEmployees, newEmployee]);
+    };
 
-<EmployeeCard
-key={employee.id} // "key" wajib ada saat melakukan map di React
-name={employee.name}
-role={employee.role}
-isActive={employee.isActive}
-department={employee.department}
-/>
+    return (
+        
+        <div className="min-h-screen bg-blue-50 p-8">
+            <h1 className="text-5xl font-italic text-lime-700 mb-6 text-center">Acuy123 Coorperation</h1>
+            <h1 className="text-3xl font-bold text-gray-900 mb-6">Tambah Karyawan!</h1>
+            <EmployeeForm AddEmployee={handleTambahEmp}/>
+            <h1 className="text-3xl font-bold text-gray-900 mb-6">Daftar Karyawan!</h1>
+            {/* Grid Layout dengan Tailwind (bagus kayak gini :D*/}
+            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
+                {/* Mapping Data Array ke Komponen */}
+                {emp.map((employee) => (
 
-))}
-</div>
-</div>
-);
+                    <EmployeeCard
+                    key={employee.id} // "key" wajib ada saat melakukan map di React
+                    name={employee.name}
+                    role={employee.role}
+                    isActive={employee.isActive}
+                    department={employee.department}
+                    />
+
+                ))}
+            </div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-6">Menghitung!</h1>
+            <Counter />
+           <h1 className="text-3xl font-bold text-gray-900 mb-6">Mengetik!</h1>
+            <BI />
+        </div>
+    );
 }
